@@ -65,33 +65,29 @@
                     <li>
                         <strong>Cài 2 ứng dụng miễn phí từ App Store.</strong>
                         <div class="inline-actions">
-                            <a class="button compact secondary" href="https://apps.apple.com/app/id6759188481" target="_blank" rel="noopener noreferrer">Cài Open Minis</a>
+                            <a class="button compact secondary" href="https://apps.apple.com/vn/app/a-shell-mini/id1543537943" target="_blank" rel="noopener noreferrer">Cài a-Shell mini</a>
                             <a class="button compact secondary" href="https://apps.apple.com/app/id6755608044" target="_blank" rel="noopener noreferrer">Cài LocalDevVPN</a>
                         </div>
                     </li>
                     <li><strong>Bật Developer Mode:</strong> vào <span class="path">Cài đặt › Quyền riêng tư &amp; Bảo mật › Chế độ nhà phát triển</span>, bật lên và khởi động lại iPhone nếu được yêu cầu.</li>
-                    <li><strong>Cho Open Minis chạy nền:</strong> vào <span class="path">Cài đặt › Ứng dụng › Open Minis › Vị trí</span> và chọn <strong>Luôn luôn</strong>.</li>
-                    <li><strong>Mở LocalDevVPN</strong> và nhấn kết nối VPN.</li>
+                    <li><strong>Kết nối Wi-Fi</strong>, mở <strong>LocalDevVPN</strong> và nhấn <strong>Connect</strong>.</li>
                     <li>
-                        <strong>Mở Open Minis</strong> › biểu tượng Console ở góc trên phải › <strong>Shell Terminal</strong>, sau đó chạy lệnh này:
+                        <strong>Mở a-Shell mini</strong>, dán lệnh sau vào terminal rồi nhấn <strong>Return</strong>:
                         <div class="command-box">
-                            <code id="sideinstallerCommand">wget -qO- https://raw.githubusercontent.com/FrizzleM/siboot/main/minis/install.sh | sh</code>
+                            <code id="sideinstallerCommand">curl -fsSL https://raw.githubusercontent.com/FrizzleM/siboot/main/ashell/install.sh | sh</code>
                             <button class="copy-command" type="button" data-copy-target="sideinstallerCommand">Sao chép</button>
                         </div>
                     </li>
-                    <li><strong>Làm theo hướng dẫn trên màn hình.</strong> Khi được hỏi, nhập Apple ID của chính bạn và mã xác minh. Giữ Open Minis mở cho đến khi báo hoàn tất.</li>
+                    <li><strong>Cho phép Mạng cục bộ</strong> khi a-Shell mini hỏi. Trong trang siboot mở ra, vào <strong>Install</strong>, chọn <strong>SideInstaller</strong> rồi bấm <strong>Install</strong>.</li>
+                    <li><strong>Ghép đôi khi siboot yêu cầu.</strong> Giữ cửa sổ Hình trong hình mở. Vào <span class="path">Cài đặt › Quyền riêng tư &amp; Bảo mật › Chế độ nhà phát triển</span>, chọn <strong>Pair with siboot</strong> rồi nhập mã 6 chữ số đang hiện. Quay lại a-Shell mini, nhập tài khoản Apple của bạn và mã xác minh khi được hỏi. Giữ app mở đến khi cài xong.</li>
                     <li><strong>Mở SideInstaller.</strong> Nếu iPhone yêu cầu tin cậy ứng dụng đã ký, vào <span class="path">Cài đặt › Cài đặt chung › VPN &amp; Quản lý thiết bị</span> và tin cậy Apple ID của bạn.</li>
                     <li><strong>Quay lại trang Navimaps này</strong> và bấm nút <strong>Cài đặt Navimaps</strong> ở phía trên.</li>
                 </ol>
 
                 <details class="trouble-box">
                     <summary>Không thấy Developer Mode?</summary>
-                    <p>Kết nối LocalDevVPN, mở Shell Terminal trong Open Minis và chạy:</p>
-                    <div class="command-box">
-                        <code id="developerModeCommand">wget -qO- https://raw.githubusercontent.com/FrizzleM/siboot/main/minis/install.sh | sh -s developer-mode</code>
-                        <button class="copy-command" type="button" data-copy-target="developerModeCommand">Sao chép</button>
-                    </div>
-                    <p>Sau đó kiểm tra lại <span class="path">Cài đặt › Quyền riêng tư &amp; Bảo mật › Chế độ nhà phát triển</span>.</p>
+                    <p>Chạy lệnh cài siboot ở trên trước. Khi siboot đang chờ ghép đôi, giữ cửa sổ Hình trong hình mở và kiểm tra lại <span class="path">Cài đặt › Quyền riêng tư &amp; Bảo mật › Chế độ nhà phát triển</span>. Nếu cần khởi động lại iPhone, kết nối LocalDevVPN lại rồi mở a-Shell mini, gõ <code>siboot</code> và tiếp tục ghép đôi.</p>
+                    <p><a class="text-link inline-link" href="https://github.com/FrizzleM/siboot/tree/main/ashell#readme" target="_blank" rel="noopener noreferrer">Xem hướng dẫn siboot cho a-Shell mini</a>.</p>
                 </details>
             </div>
 
