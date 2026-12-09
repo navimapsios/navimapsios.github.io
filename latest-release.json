@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "build_number": "66",
-  "built_at": "2026-12-09T15:33:39Z",
+  "build_number": "67",
+  "built_at": "2026-12-09T17:40:14Z",
   "tag": "ios-v1.0.0",
   "download_url": "https://github.com/navimapsios/navimapsios.github.io/releases/download/ios-v1.0.0/Navimaps.ipa",
   "release_url": "https://github.com/navimapsios/navimapsios.github.io/releases/tag/ios-v1.0.0",
-  "updated_at": "2026-12-09T15:34:04Z"
+  "updated_at": "2026-12-09T17:40:35Z"
 }
