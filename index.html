@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#0f172a">
-    <title>Navimaps cho iPhone</title>
-    <meta name="description" content="Tải và cài Navimaps trên iPhone bằng SideInstaller hoặc SideStore với Apple ID của chính bạn.">
-    <link rel="stylesheet" href="style.css">
+    <title>Navimaps – Tải ứng dụng Android và iPhone</title>
+    <meta name="description" content="Tải Navimaps APK cho Android hoặc IPA cho iPhone, cùng hướng dẫn cài đặt và cập nhật.">
+    <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
     <main class="page-shell">
@@ -19,13 +19,16 @@
                 </svg>
             </div>
             <div>
-                <p class="eyebrow">NAVIMAPS IOS</p>
-                <h1 id="page-title">Navimaps cho iPhone</h1>
-                <p class="lead">Tải IPA mới nhất và chuyển sang SideInstaller để ký bằng Apple ID của chính bạn.</p>
+                <p class="eyebrow">NAVIMAPS</p>
+                <h1 id="page-title">Navimaps cho điện thoại</h1>
+                <p class="lead">Tải phiên bản mới nhất dành cho Android hoặc iPhone.</p>
             </div>
         </section>
 
-        <section class="release-card" aria-live="polite">
+        <div class="platform-releases">
+        <section class="release-card" aria-labelledby="ios-title">
+            <h2 id="ios-title">iPhone · iOS</h2>
+            <div aria-live="polite">
             <div class="release-meta">
                 <span class="status-dot" id="statusDot"></span>
                 <div>
@@ -41,6 +44,50 @@
                 <a class="button secondary disabled" id="downloadButton" href="#" aria-disabled="true">Tải IPA</a>
             </div>
             <p class="small" id="releaseSource"></p>
+            </div>
+        </section>
+
+        <section class="release-card" aria-labelledby="android-title">
+            <h2 id="android-title">Android</h2>
+            <div aria-live="polite">
+                <div class="release-meta">
+                    <span class="status-dot" id="androidStatusDot"></span>
+                    <div>
+                        <p class="label">Phiên bản hiện tại</p>
+                        <p class="release-version" id="androidVersion">Đang kiểm tra…</p>
+                        <p class="release-build" id="androidBuild">Build —</p>
+                        <p class="release-time" id="androidTime">Thời gian build —</p>
+                        <p class="release-note" id="androidStatus">Đang tìm APK chính thức.</p>
+                    </div>
+                </div>
+                <div class="actions android-actions">
+                    <a class="button primary" id="androidDownload" href="https://github.com/nhutvo2310/Navimaps/releases/tag/Android">Tải APK Android</a>
+                    <a class="button secondary" href="#android-setup">Hướng dẫn cài</a>
+                </div>
+                <p class="small" id="androidSource">Android 8.0 trở lên · APK đã ký</p>
+            </div>
+        </section>
+        </div>
+
+        <section class="card" id="android-setup">
+            <h2>Cài Navimaps trên Android</h2>
+            <ol class="setup-steps">
+                <li>Nhấn <strong>Tải APK Android</strong> và mở tệp APK vừa tải.</li>
+                <li>Nếu Android yêu cầu, cho phép trình duyệt hoặc ứng dụng quản lý tệp cài ứng dụng từ nguồn này.</li>
+                <li>Nhấn <strong>Cài đặt</strong>. Khi có phiên bản mới, bạn có thể tải APK và cập nhật trực tiếp.</li>
+            </ol>
+            <details class="trouble-box" id="play-protect" open>
+                <summary>Không cài được do Google Play Protect?</summary>
+                <p>Nếu Play Protect chặn cài đặt do APK được tải ngoài Google Play, bạn có thể tạm tắt tính năng quét sau khi xác minh APK tải từ trang này.</p>
+                <ol class="setup-steps">
+                    <li>Mở <strong>CH Play</strong>, nhấn ảnh đại diện ở góc trên bên phải.</li>
+                    <li>Chọn <strong>Play Protect</strong> rồi nhấn biểu tượng bánh răng cài đặt.</li>
+                    <li>Tạm tắt <strong>Quét ứng dụng bằng Play Protect</strong> và xác nhận nếu được hỏi.</li>
+                    <li>Mở lại APK Navimaps đã tải và nhấn <strong>Cài đặt</strong>.</li>
+                    <li>Sau khi cài xong, quay lại Play Protect và <strong>bật lại Quét ứng dụng bằng Play Protect</strong>.</li>
+                </ol>
+                <p class="setup-note">Chỉ tắt tạm trong lúc cài đặt. Nếu có cảnh báo cụ thể rằng APK chứa mã độc, hãy dừng cài đặt.</p>
+            </details>
         </section>
 
         <section class="notice warning">
@@ -149,12 +196,13 @@
         </section>
 
         <footer>
-            <p>Navimaps · Phân phối IPA để người dùng tự ký trên iPhone.</p>
+            <p>Navimaps · APK Android và IPA iPhone.</p>
             <button id="retryButton" type="button">Kiểm tra lại phiên bản</button>
         </footer>
     </main>
 
-    <script src="app.js?v=7" defer></script>
+    <script src="app.js?v=8" defer></script>
+    <script src="android.js?v=1" defer></script>
 </body>
 </html>
 
