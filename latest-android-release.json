@@ -1,11 +1,11 @@
 {
     "package_name":  "vn.navimaps.android",
     "version":  "0.1.11",
-    "build_number":  29,
-    "built_at":  "2026-12-12T04:50:48.1204131Z",
+    "build_number":  31,
+    "built_at":  "2026-12-12T05:25:20.7949361Z",
     "tag":  "Android",
-    "download_url":  "https://github.com/nhutvo2310/Navimaps/releases/download/Android/Navimaps-Android-0.1.11-29-79a9dbf7f037.apk",
-    "sha256":  "79a9dbf7f037ed13902aaf620e6690c0c3b27bb8252dd2a3100de6715bde11be",
+    "download_url":  "https://github.com/nhutvo2310/Navimaps/releases/download/Android/Navimaps-Android-0.1.11-31-e3517fc5db30.apk",
+    "sha256":  "e3517fc5db30b21913f91d86bfc72f081e42d00941992a7b7f410f9759deb656",
     "size":  59923853,
     "notes":  "Cáº£i thiá»‡n Navimaps Android."
 }
