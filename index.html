@@ -151,7 +151,8 @@
             </div>
 
             <div class="ios-panel" id="ios264" role="tabpanel" hidden>
-                <div class="setup-badge warning-badge">Cần máy tính một lần</div>
+                <div class="setup-badge warning-badge">Cài qua máy tính</div>
+                <p><a class="text-link inline-link" href="#android-ios-setup">Dùng điện thoại Android thay máy tính</a></p>
                 <ol class="setup-steps">
                     <li>Trên Windows, macOS hoặc Linux, tải <a class="text-link inline-link" href="https://github.com/jkcoxson/idevice_pair/releases/latest" target="_blank" rel="noopener noreferrer">idevice_pair</a>.</li>
                     <li>Cắm iPhone vào máy tính bằng cáp, mở khóa iPhone và bấm <strong>Tin cậy</strong> nếu được hỏi.</li>
@@ -165,7 +166,8 @@
             </div>
 
             <div class="ios-panel" id="ios174" role="tabpanel" hidden>
-                <div class="setup-badge warning-badge">Cần máy tính một lần</div>
+                <div class="setup-badge warning-badge">Cài qua máy tính</div>
+                <p><a class="text-link inline-link" href="#android-ios-setup">Dùng điện thoại Android thay máy tính</a></p>
                 <ol class="setup-steps">
                     <li>Tạo pairing file cho iPhone trên máy tính bằng công cụ pairing tương thích.</li>
                     <li>Chép pairing file sang iPhone.</li>
@@ -176,6 +178,19 @@
                 <p class="setup-note">SideInstaller hỗ trợ từ iOS 17.4. iOS thấp hơn 17.4 không được SideInstaller hỗ trợ.</p>
             </div>
 
+            <section id="android-ios-setup" aria-labelledby="android-ios-setup-title">
+                <h3 id="android-ios-setup-title">Cài iOS bằng điện thoại Android</h3>
+                <p class="setup-intro">Cần điện thoại Android 7 trở lên, hỗ trợ USB OTG và dùng chip ARM 64 bit, cùng cáp truyền dữ liệu USB-C ↔ Lightning hoặc USB-C ↔ USB-C.</p>
+                <ol class="setup-steps">
+                    <li>Trên Android, tải <a class="text-link inline-link" href="https://github.com/nak1ost/iloader-android/releases/latest" target="_blank" rel="noopener noreferrer"><strong>side-installer.apk</strong></a> từ trang phát hành của tác giả và cài app. Đây là bản iLoader cho Android do bên thứ ba phát triển và đang thử nghiệm.</li>
+                    <li>Cắm cáp nối hai máy. Trên Android, cấp quyền USB cho app. Trên iPhone, mở khóa, bấm <strong>Tin cậy</strong> nếu được hỏi và bật <strong>Chế độ nhà phát triển</strong> khi iPhone yêu cầu.</li>
+                    <li>Trong app trên Android, đăng nhập tài khoản Apple của bạn và chọn <strong>Install SideStore</strong>. Công cụ cài SideStore lên iPhone và chép file ghép đôi. Nếu iPhone yêu cầu tin cậy app đã ký, mở <strong>Cài đặt › Cài đặt chung › VPN &amp; Quản lý thiết bị</strong> để tin cậy tài khoản đã ký.</li>
+                    <li>Trên iPhone, kết nối Wi‑Fi và bật <strong>Loopback</strong> trong WireGuard theo phần trên. Mở SideStore và bật <strong>EMProxy (WireGuard) Server</strong> trong cài đặt của SideStore nếu tùy chọn này đang tắt. Giữ SideStore mở trong lúc ký và làm mới ứng dụng.</li>
+                    <li>Mở trang Navimaps trên iPhone, bấm <a class="text-link inline-link" href="#downloadButton"><strong>Tải IPA</strong></a> và lưu file vào <strong>Tệp</strong>. Trong SideStore, vào <strong>My Apps › +</strong>, chọn <strong>Navimaps.ipa</strong> rồi chờ ký và cài.</li>
+                </ol>
+                <p class="setup-note">Nếu SideStore báo lỗi ghép đôi trên iOS 26.4–26.7, cần kiểm tra file <strong>Remote Pairing</strong>. Có thể thử tạo file qua cáp bằng <a class="text-link inline-link" href="https://github.com/nak1ost/idevice-pair-android/releases" target="_blank" rel="noopener noreferrer">idevice-pair-android</a>, chọn <strong>Remote</strong>, sau đó chuyển file sang iPhone và nhập vào SideStore. Giữ mật khẩu Apple và file ghép đôi riêng tư.</p>
+            </section>
+
             <p class="official-note">Chỉ sử dụng SideInstaller từ nguồn chính thức. Nếu gặp lỗi ngoài các bước trên, <a href="https://sideinstaller.net/help.html" target="_blank" rel="noopener noreferrer">mở trang hỗ trợ chính thức</a>.</p>
         </section>
 
@@ -183,7 +198,7 @@
             <article class="card">
                 <p class="step-number">02</p>
                 <h2>Cài Navimaps</h2>
-                <p>Sau khi SideInstaller đã hoạt động, bấm <strong>Cài đặt Navimaps</strong> ở đầu trang. SideInstaller sẽ nhận đúng URL IPA và yêu cầu xác nhận trước khi tải, ký và cài.</p>
+                <p>Nếu dùng SideInstaller, bấm <strong>Cài đặt Navimaps</strong> ở đầu trang. Nếu dùng SideStore, bấm <strong>Tải IPA</strong> rồi chọn file trong SideStore.</p>
             </article>
 
             <article class="card">
