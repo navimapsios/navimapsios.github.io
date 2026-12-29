@@ -181,6 +181,22 @@ document.querySelectorAll("[data-ios-target]").forEach(button => {
     });
 });
 
+function revealGuideTarget(hash) {
+    let target;
+    try { target = document.getElementById(decodeURIComponent(hash.slice(1))); }
+    catch { return; }
+    if (!target) return;
+    for (let node = target; node; node = node.parentElement) {
+        if (node.tagName === "DETAILS") node.open = true;
+    }
+}
+
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener("click", () => revealGuideTarget(link.getAttribute("href")));
+});
+window.addEventListener("hashchange", () => revealGuideTarget(window.location.hash));
+revealGuideTarget(window.location.hash);
+
 document.querySelectorAll("[data-copy-target]").forEach(button => {
     button.addEventListener("click", async () => {
         const target = document.getElementById(button.dataset.copyTarget);
