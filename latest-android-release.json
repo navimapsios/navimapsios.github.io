@@ -1,11 +1,11 @@
 {
   "package_name": "vn.navimaps.android",
   "version": "0.1.12",
-  "build_number": 61,
-  "built_at": "2026-12-29T16:10:56.7315119Z",
+  "build_number": 62,
+  "built_at": "2026-12-29T17:36:25.7812864Z",
   "tag": "Android",
-  "download_url": "https://github.com/nhutvo2310/Navimaps/releases/download/Android/Navimaps-Android-0.1.12-61-856ba9f0e57a.apk",
-  "sha256": "856ba9f0e57a5164a43f14da20cf9a50345e06d7ee6f9a2281464e143d419d7d",
-  "size": 99743419,
-  "notes": "Cải thiện Navimaps Android."
+  "download_url": "https://github.com/nhutvo2310/Navimaps/releases/download/Android/Navimaps-Android-0.1.12-62-970adc4792a7.apk",
+  "sha256": "970adc4792a72c47331343fc347830322ecaa78c1724babbf49e8d1008511579",
+  "size": 99743415,
+  "notes": "Đặt lại bộ lọc mặc định khi chuyển sang nhãn POI khác."
 }
