@@ -181,6 +181,68 @@ document.querySelectorAll("[data-ios-target]").forEach(button => {
     });
 });
 
+const guideMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+let guideTransition = null;
+
+function updateGuideLayout() {
+    const grid = document.querySelector(".platform-releases");
+    grid.querySelectorAll(":scope > .release-card").forEach(card => {
+        card.classList.toggle("is-expanded", Boolean(card.querySelector(":scope > .app-guide[open]")));
+    });
+    grid.classList.toggle("has-expanded", Boolean(grid.querySelector(":scope > .is-expanded")));
+}
+
+function toggleGuide(details) {
+    const opening = !details.open;
+    const cards = Array.from(document.querySelectorAll(".platform-releases > .release-card"));
+    const before = cards.map(card => card.getBoundingClientRect());
+    const previousHeight = details.getBoundingClientRect().height;
+    const change = () => {
+        if (opening && details.classList.contains("app-guide")) {
+            document.querySelectorAll(".app-guide[open]").forEach(other => { if (other !== details) other.open = false; });
+        }
+        details.open = opening;
+        updateGuideLayout();
+    };
+    if (guideMotion.matches) { change(); return; }
+    if (document.startViewTransition) {
+        if (guideTransition) guideTransition.skipTransition();
+        const transition = document.startViewTransition(change);
+        guideTransition = transition;
+        transition.finished.catch(() => {}).finally(() => {
+            if (guideTransition === transition) guideTransition = null;
+        });
+        return;
+    }
+
+    change();
+    const timing = { duration: 360, easing: "cubic-bezier(.22, 1, .36, 1)" };
+    if (details.classList.contains("app-guide")) {
+        cards.forEach((card, index) => {
+            const after = card.getBoundingClientRect();
+            const old = before[index];
+            card.getAnimations().forEach(animation => animation.cancel());
+            card.animate([
+                { transformOrigin: "top left", transform: `translate(${old.left - after.left}px, ${old.top - after.top}px) scale(${old.width / after.width}, ${old.height / after.height})` },
+                { transformOrigin: "top left", transform: "none" }
+            ], timing);
+        });
+    } else {
+        details.getAnimations().forEach(animation => animation.cancel());
+        details.style.overflow = "hidden";
+        const animation = details.animate([{ height: `${previousHeight}px` }, { height: `${details.getBoundingClientRect().height}px` }], timing);
+        animation.onfinish = animation.oncancel = () => { details.style.overflow = ""; };
+    }
+}
+
+document.querySelectorAll(".app-guide > summary, .guide-section > summary, .trouble-box > summary").forEach(summary => {
+    summary.addEventListener("click", event => {
+        event.preventDefault();
+        toggleGuide(summary.parentElement);
+    });
+});
+document.querySelectorAll(".app-guide").forEach(guide => guide.addEventListener("toggle", updateGuideLayout));
+
 function revealGuideTarget(hash) {
     let target;
     try { target = document.getElementById(decodeURIComponent(hash.slice(1))); }
@@ -189,6 +251,7 @@ function revealGuideTarget(hash) {
     for (let node = target; node; node = node.parentElement) {
         if (node.tagName === "DETAILS") node.open = true;
     }
+    updateGuideLayout();
 }
 
 document.querySelectorAll('a[href^="#"]').forEach(link => {

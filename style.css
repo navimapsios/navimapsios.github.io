@@ -137,6 +137,40 @@ h2 {
     align-items: start;
 }
 
+.platform-releases.has-expanded { grid-template-columns: minmax(0, 1fr); }
+.platform-releases > .release-card.is-expanded { order: -1; border-color: #b9d6ff; }
+.release-card[aria-labelledby="ios-title"] { view-transition-name: ios-release; }
+.release-card[aria-labelledby="android-title"] { view-transition-name: android-release; }
+footer { view-transition-name: download-footer; }
+
+::view-transition-group(ios-release),
+::view-transition-group(android-release),
+::view-transition-group(download-footer) {
+    animation-duration: 380ms;
+    animation-timing-function: cubic-bezier(.22, 1, .36, 1);
+}
+::view-transition-group(ios-release), ::view-transition-group(android-release) {
+    overflow: hidden;
+    border-radius: 22px;
+    background: #fff;
+}
+::view-transition-old(ios-release), ::view-transition-old(android-release),
+::view-transition-new(ios-release), ::view-transition-new(android-release) {
+    height: 100%;
+    object-fit: none;
+    object-position: top left;
+    mix-blend-mode: normal;
+}
+::view-transition-old(ios-release), ::view-transition-old(android-release) {
+    animation: guide-fade-out 90ms ease both;
+}
+::view-transition-new(ios-release), ::view-transition-new(android-release) {
+    animation: guide-fade-in 180ms ease both;
+}
+@keyframes guide-fade-out { to { opacity: 0; } }
+@keyframes guide-fade-in { from { opacity: 0; } to { opacity: 1; } }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+
 .platform-releases .actions {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
@@ -568,6 +602,9 @@ footer button {
         gap: 12px;
     }
 
+    .platform-releases.has-expanded { margin-inline: -6px; }
+    .platform-releases > .release-card.is-expanded { order: 0; }
+
     .ios-picker {
         grid-template-columns: 1fr;
     }
@@ -621,10 +658,11 @@ footer button {
     border-right: 1.7px solid currentColor;
     border-bottom: 1.7px solid currentColor;
     transform: rotate(45deg);
+    transition: transform 250ms ease;
 }
 
 .app-guide[open] > summary::after,
-.guide-section[open] > summary::after { transform: rotate(225deg); top: 23px; }
+.guide-section[open] > summary::after { transform: rotate(225deg); }
 .guide-content { padding-top: 12px; overflow-wrap: anywhere; }
 .guide-content .notice { padding: 12px; border-radius: 10px; box-shadow: none; font-size: 13px; }
 .guide-section { margin: 0; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
@@ -639,8 +677,13 @@ footer button {
 .guide-content .ios-picker { grid-template-columns: 1fr; margin: 14px 0; }
 summary:focus-visible, .button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
 
+@media (min-width: 681px) {
+    .has-expanded .guide-content .ios-picker { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .has-expanded .guide-content .command-box { grid-template-columns: minmax(0, 1fr) auto; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-    .button {
+    .button, .app-guide > summary::after, .guide-section > summary::after {
         transition: none;
     }
 }
